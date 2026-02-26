@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-dark text-white">
+        <h5>Analysis Report: {{ student.name }} ({{ student.combination }})</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <strong>O-Level Bonus Calculated:</strong> {{ o_bonus }} points
+        </div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Programme</th>
+                    <th>Calc. Weight</th>
+                    <th>Cut-off ({{ student.gender }})</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in report %}
+                <tr>
+                    <td>{{ item.course }}</td>
+                    <td><strong>{{ item.weight }}</strong></td>
+                    <td>{{ item.cutoff }}</td>
+                    <td>{{ item.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

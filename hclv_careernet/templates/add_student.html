@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-header">
+        <h5>Register Student</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Student Name</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label>Gender</label>
+                    <select name="gender" class="form-control">
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label>Combination</label>
+                    <input type="text" name="combination" class="form-control" placeholder="e.g. PCM" required>
+                </div>
+            </div>
+            
+            <hr>
+            <h6>A-Level Results</h6>
+            <div class="row">
+                <div class="col-md-6">
+                    <input type="text" name="a_sub" class="form-control mb-2" placeholder="Subject (e.g. Physics)">
+                </div>
+                <div class="col-md-2">
+                    <input type="text" name="a_grade" class="form-control mb-2" placeholder="Grade (A-E)">
+                </div>
+            </div>
+            <!-- Repeat for 3-4 subjects -->
+            <div class="row">
+                <div class="col-md-6"><input type="text" name="a_sub" class="form-control mb-2" placeholder="Subject"></div>
+                <div class="col-md-2"><input type="text" name="a_grade" class="form-control mb-2" placeholder="Grade"></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6"><input type="text" name="a_sub" class="form-control mb-2" placeholder="Subject"></div>
+                <div class="col-md-2"><input type="text" name="a_grade" class="form-control mb-2" placeholder="Grade"></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6"><input type="text" name="a_sub" class="form-control mb-2" placeholder="Subject (Sub-Maths/GP)"></div>
+                <div class="col-md-2"><input type="text" name="a_grade" class="form-control mb-2" placeholder="Grade"></div>
+            </div>
+
+            <hr>
+            <h6>O-Level Results (Best 10)</h6>
+            <small class="text-muted">Enter grades as numbers (1-9)</small><br>
+            <!-- Simplified entry for MVP -->
+            <div class="row">
+                <div class="col-md-6"><input type="text" name="o_sub" class="form-control mb-2" placeholder="Subject"></div>
+                <div class="col-md-2"><input type="text" name="o_grade" class="form-control mb-2" placeholder="Grade"></div>
+            </div>
+            <!-- Just a few fields for demo -->
+            <div class="row">
+                <div class="col-md-6"><input type="text" name="o_sub" class="form-control mb-2" placeholder="Subject"></div>
+                <div class="col-md-2"><input type="text" name="o_grade" class="form-control mb-2" placeholder="Grade"></div>
+            </div>
+
+            <button type="submit" class="btn btn-success mt-3">Save Student</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
